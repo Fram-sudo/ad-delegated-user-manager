@@ -1,0 +1,133 @@
+// ============================================================
+// Template : Information RGPD - Traitement des données personnelles
+// ============================================================
+// 🔧 ADAPTATION CLIENT : le texte ci-dessous est une structure type,
+// pas un texte juridique validé. À faire relire par le DPO / le
+// service juridique du client avant tout usage réel. Remplacer
+// notamment les coordonnées du contact RGPD et la durée de
+// conservation, qui dépendent de la politique interne du client.
+
+#let nom_complet = "{{ nom_complet | typst_escape }}"
+#let date_creation = "{{ date_creation }}"
+#let nom_entreprise = "{{ nom_entreprise | typst_escape }}"
+#let contact_dpo = "{{ contact_dpo | typst_escape }}"
+
+#set document(title: "Information RGPD - " + nom_complet)
+#set page(
+  paper: "a4",
+  margin: (top: 2.5cm, bottom: 2.5cm, left: 2.5cm, right: 2.5cm),
+  numbering: "1 / 1",
+)
+#set text(font: "Liberation Sans", size: 10.5pt, lang: "fr")
+#set par(justify: true, leading: 0.65em)
+
+#align(center)[
+  #text(size: 18pt, weight: "bold")[#nom_entreprise]
+  #v(0.2em)
+  #text(size: 13pt, fill: rgb("#555555"))[Information relative au traitement des données personnelles]
+]
+
+#v(1em)
+#line(length: 100%, stroke: 0.5pt + rgb("#cccccc"))
+#v(1em)
+
+#block(
+  fill: rgb("#f2f6fa"),
+  inset: 12pt,
+  radius: 4pt,
+  width: 100%,
+)[
+  #table(
+    columns: (auto, 1fr),
+    stroke: none,
+    column-gutter: 1em,
+    row-gutter: 0.5em,
+    [*Salarié(e) concerné(e)*], [#nom_complet],
+    [*Date*], [#date_creation],
+  )
+]
+
+#v(1em)
+
+#text(size: 9.5pt, style: "italic")[
+  Conformément au Règlement (UE) 2016/679 du 27 avril 2016 relatif à la protection des personnes physiques à l'égard du traitement des données à caractère personnel (RGPD), et à la loi n° 78-17 du 6 janvier 1978 modifiée dite "Informatique et Libertés", nous vous informons des traitements de données vous concernant réalisés dans le cadre de votre activité professionnelle.
+]
+
+#let section(titre, contenu) = block(above: 1.2em, below: 0.6em)[
+  #text(weight: "bold", size: 10.5pt)[#titre]
+  #v(0.3em)
+  #contenu
+]
+
+#section("1. Responsable du traitement")[
+  #nom_entreprise est responsable du traitement des données personnelles décrites dans le présent document.
+]
+
+#section("2. Finalités du traitement")[
+  Les données personnelles collectées sont utilisées aux fins suivantes :
+  - gestion administrative du personnel (contrat, paie, formation) ;
+  - attribution et gestion des accès aux outils et systèmes d'information de l'entreprise ;
+  - sécurité du système d'information (traçabilité des connexions, prévention des incidents) ;
+  - respect des obligations légales et réglementaires applicables à l'employeur.
+]
+
+#section("3. Données collectées")[
+  Dans le cadre de la création et de la gestion de votre compte informatique, les données suivantes sont collectées :
+  - identité (nom, prénom) ;
+  - coordonnées professionnelles (adresse e-mail, service, fonction) ;
+  - données de connexion et d'authentification (identifiant, journaux de connexion) ;
+  - appartenance aux groupes et habilitations liées à votre fonction.
+]
+
+#section("4. Durée de conservation")[
+  Les données sont conservées pendant la durée du contrat de travail, puis archivées conformément aux durées légales de conservation applicables (notamment en matière sociale et fiscale), avant suppression ou anonymisation.
+]
+
+#section("5. Destinataires des données")[
+  Les données sont accessibles aux services internes habilités (ressources humaines, service informatique, hiérarchie) dans la limite de leurs attributions respectives. Elles ne font l'objet d'aucune cession à des tiers, sauf obligation légale.
+]
+
+#section("6. Vos droits")[
+  Conformément à la réglementation en vigueur, vous disposez des droits suivants sur vos données personnelles :
+  - droit d'accès et de rectification ;
+  - droit à l'effacement, dans les limites prévues par la loi ;
+  - droit à la limitation du traitement ;
+  - droit d'opposition, pour motif légitime ;
+  - droit à la portabilité des données, lorsque applicable.
+
+  Vous pouvez exercer ces droits en contactant : #contact_dpo
+
+  Vous disposez également du droit d'introduire une réclamation auprès de la Commission Nationale de l'Informatique et des Libertés (CNIL).
+]
+
+#v(1.5em)
+#line(length: 100%, stroke: 0.5pt + rgb("#cccccc"))
+#v(0.8em)
+
+#block(
+  fill: rgb("#f2f6fa"),
+  inset: 10pt,
+  radius: 4pt,
+  width: 100%,
+)[
+  ☐ Je reconnais avoir pris connaissance de la présente information relative au traitement de mes données personnelles.
+]
+
+#v(1.5em)
+
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 2em,
+  [
+    Fait à : #box(width: 100%, line(length: 100%, stroke: 0.5pt))
+    #v(0.5em)
+    Le : #date_creation
+  ],
+  [
+    Nom : #nom_complet
+    #v(0.5em)
+    Signature :
+    #v(2em)
+    #line(length: 100%, stroke: 0.5pt)
+  ]
+)

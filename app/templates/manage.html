@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Gestion - Gestion des accès AD{% endblock %}
+{% block content %}
+<p><a href="/search">&larr; Retour à la recherche</a></p>
+<h1 class="page-title">{{ user.display_name }}</h1>
+<p class="page-subtitle">{{ user.sam_account_name }} &middot; {{ user.email }}</p>
+
+{% if error %}<div class="alert alert-error">Erreur : {{ error }}</div>{% endif %}
+{% if message %}<div class="alert alert-success">{{ message }}</div>{% endif %}
+{% if new_password %}<div class="alert alert-success">Nouveau mot de passe : <span class="mono-strong">{{ new_password }}</span></div>{% endif %}
+
+<div class="card">
+    <table class="kv-table">
+        <tr><td>Statut</td><td>{% if user.disabled %}<span class="badge badge-disabled">Désactivé</span>{% else %}<span class="badge badge-active">Actif</span>{% endif %}</td></tr>
+        <tr><td>Groupes actuels</td><td>{{ user.groups | join(', ') }}</td></tr>
+        <tr><td>OU actuelle</td><td class="mono">{{ user.current_ou }}</td></tr>
+    </table>
+    {% if docs %}
+    <div class="doc-links">
+        {% if docs.charte %}<a href="{{ docs.charte }}" target="_blank">Identifiants + charte</a>{% endif %}
+        {% if docs.rgpd %}<a href="{{ docs.rgpd }}" target="_blank">Formulaire RGPD</a>{% endif %}
+        {% if docs.reglement %}<a href="{{ docs.reglement }}" target="_blank">Règlement intérieur</a>{% endif %}
+    </div>
+    {% else %}
+    <p class="page-subtitle" style="margin-top:14px; margin-bottom:0;">Aucun document généré pour cet utilisateur pour le moment.</p>
+    {% endif %}
+</div>
+
+<div class="actions-grid">
+    <div class="card">
+        <h2 class="page-title" style="font-size:16px; margin-bottom:12px;">Réinitialiser le mot de passe</h2>
+        <form method="post" action="/manage/{{ user.sam_account_name }}/reset-password" class="inline-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <div class="field" style="flex:1; min-width:220px;">
+                <input type="text" name="password" id="password-field" required minlength="8"
+                       title="Au moins 8 caractères, avec majuscule, minuscule, chiffre et caractère spécial"
+                       placeholder="Nouveau mot de passe">
+            </div>
+            <button type="button" id="generate-btn" class="btn btn-secondary">Générer</button>
+            <button type="submit" class="btn btn-primary">Valider</button>
+        </form>
+    </div>
+
+    {% if user.disabled %}
+    <div class="card">
+        <h2 class="page-title" style="font-size:16px; margin-bottom:12px;">Compte désactivé</h2>
+        <form method="post" action="/manage/{{ user.sam_account_name }}/reactivate">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="btn btn-primary">Réactiver le compte</button>
+        </form>
+    </div>
+    {% endif %}
+
+    <div class="card">
+        <h2 class="page-title" style="font-size:16px; margin-bottom:12px;">Documents</h2>
+        <form method="post" action="/manage/{{ user.sam_account_name }}/regenerate-documents">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="btn btn-secondary">Régénérer RGPD + règlement intérieur</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2 class="page-title" style="font-size:16px; margin-bottom:12px;">Changer de profil</h2>
+        <p class="page-subtitle" style="margin-bottom:12px;">Remplace tous les groupes actuels par ceux du nouveau profil, et déplace l'utilisateur dans la bonne OU.</p>
+        <form method="post" action="/manage/{{ user.sam_account_name }}/change-profile" class="inline-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <div class="field" style="min-width:200px;">
+                <select name="profil" required>
+                    {% for p in profils %}<option value="{{ p }}">{{ p }}</option>{% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Changer de profil</button>
+        </form>
+    </div>
+</div>
+
+<script src="/static/js/manage.js"></script>
+{% endblock %}

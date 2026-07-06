@@ -1,0 +1,20 @@
+{% extends "auth_base.html" %}
+{% block content %}
+<div class="card">
+    <h1 class="page-title" style="margin-bottom:4px;">Connexion</h1>
+    <p class="page-subtitle">Connectez-vous avec votre compte Active Directory.</p>
+    {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+    <form method="post" action="/login" class="stack">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="field">
+            <label for="username">Identifiant</label>
+            <input type="text" id="username" name="username" required autofocus>
+        </div>
+        <div class="field">
+            <label for="password">Mot de passe</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
+    </form>
+</div>
+{% endblock %}

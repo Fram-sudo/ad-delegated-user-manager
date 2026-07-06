@@ -1,0 +1,152 @@
+// ============================================================
+// Template : Identifiants de connexion + Charte informatique
+// ============================================================
+// Variables à injecter par le script Python avant compilation
+// (remplacer les valeurs ci-dessous, ou générer ce fichier
+// dynamiquement à partir de ce gabarit).
+//
+// 🔧 ADAPTATION CLIENT : remplacer le nom/logo de l'entreprise,
+// et réviser le texte de la charte avec le service juridique /
+// la direction du client avant tout usage réel.
+
+#let nom_complet = "{{ nom_complet | typst_escape }}"
+#let identifiant = "{{ identifiant | typst_escape }}"
+#let mot_de_passe = "{{ mot_de_passe | typst_escape }}"
+#let email = "{{ email | typst_escape }}"
+#let profil = "{{ profil | typst_escape }}"
+#let date_creation = "{{ date_creation }}"
+#let nom_entreprise = "{{ nom_entreprise | typst_escape }}"
+
+// ------------------------------------------------------------
+// Mise en page
+// ------------------------------------------------------------
+#set document(title: "Identifiants et charte informatique - " + nom_complet)
+#set page(
+  paper: "a4",
+  margin: (top: 2.5cm, bottom: 2.5cm, left: 2.5cm, right: 2.5cm),
+  numbering: "1 / 1",
+)
+#set text(font: "Liberation Sans", size: 10.5pt, lang: "fr")
+#set par(justify: true, leading: 0.65em)
+
+// En-tête
+#align(center)[
+  #text(size: 18pt, weight: "bold")[#nom_entreprise]
+  #v(0.2em)
+  #text(size: 13pt, fill: rgb("#555555"))[Identifiants de connexion et charte informatique]
+]
+
+#v(1em)
+#line(length: 100%, stroke: 0.5pt + rgb("#cccccc"))
+#v(1em)
+
+// ------------------------------------------------------------
+// Bloc identifiants
+// ------------------------------------------------------------
+#block(
+  fill: rgb("#f2f6fa"),
+  inset: 14pt,
+  radius: 4pt,
+  width: 100%,
+)[
+  #text(weight: "bold", size: 12pt)[Vos identifiants de connexion]
+  #v(0.6em)
+  #table(
+    columns: (auto, 1fr),
+    stroke: none,
+    column-gutter: 1em,
+    row-gutter: 0.6em,
+    [*Nom complet*], [#nom_complet],
+    [*Identifiant*], [#identifiant],
+    [*Mot de passe*], [#text(weight: "bold")[#mot_de_passe]],
+    [*Adresse e-mail*], [#email],
+    [*Service / Profil*], [#profil],
+    [*Date de création*], [#date_creation],
+  )
+]
+
+#v(0.8em)
+
+#block(
+  fill: rgb("#fff4e5"),
+  inset: 10pt,
+  radius: 4pt,
+  width: 100%,
+)[
+  #text(size: 9.5pt)[
+    ⚠ *Important* : ce mot de passe doit être changé dès la première connexion et ne doit jamais être communiqué à un tiers, y compris au service informatique. Conservez ce document en lieu sûr, puis détruisez-le une fois votre mot de passe personnel défini.
+  ]
+]
+
+#v(1.5em)
+
+// ------------------------------------------------------------
+// Charte informatique
+// ------------------------------------------------------------
+#text(size: 13pt, weight: "bold")[Charte d'utilisation des moyens informatiques]
+
+#v(0.5em)
+#text(size: 9.5pt, style: "italic")[
+  La présente charte a pour objet de définir les règles d'utilisation des ressources informatiques et de communication mises à disposition dans le cadre de l'activité professionnelle. Elle s'applique à toute personne disposant d'un accès au système d'information de l'entreprise.
+]
+
+#v(0.8em)
+
+#let section(titre, contenu) = block(above: 1em, below: 0.6em)[
+  #text(weight: "bold", size: 10.5pt)[#titre]
+  #v(0.3em)
+  #contenu
+]
+
+#section("1. Usage du matériel informatique")[
+  Le matériel mis à disposition (ordinateur, périphériques, accès réseau) est destiné à un usage professionnel. Un usage personnel raisonnable et ponctuel est toléré, dans la mesure où il ne nuit pas à l'activité de l'entreprise ni à la sécurité du système d'information.
+]
+
+#section("2. Gestion des mots de passe")[
+  Chaque utilisateur est responsable de la confidentialité de ses identifiants. Le mot de passe ne doit être ni communiqué, ni noté dans un lieu accessible à des tiers, ni réutilisé sur des services personnels. Toute suspicion de compromission doit être signalée immédiatement au service informatique.
+]
+
+#section("3. Messagerie professionnelle")[
+  La messagerie électronique est un outil de travail. Son usage doit rester conforme à l'activité professionnelle. L'envoi de contenus illicites, discriminatoires ou portant atteinte à l'image de l'entreprise est strictement interdit.
+]
+
+#section("4. Accès à internet")[
+  L'accès à internet depuis les ressources de l'entreprise est fourni à des fins professionnelles. La consultation de sites illicites, ou portant atteinte à l'ordre public, aux bonnes mœurs ou aux droits d'autrui, est interdite.
+]
+
+#section("5. Protection des données de l'entreprise")[
+  Les données auxquelles l'utilisateur a accès dans le cadre de ses fonctions sont confidentielles. Elles ne peuvent être extraites, copiées ou transmises à des tiers sans autorisation explicite. Cette obligation perdure après la fin du contrat de travail.
+]
+
+#section("6. Non-respect de la charte")[
+  Le non-respect des règles définies dans la présente charte peut entraîner des mesures disciplinaires, sans préjudice d'éventuelles poursuites civiles ou pénales, conformément au règlement intérieur en vigueur.
+]
+
+#v(1.5em)
+
+// ------------------------------------------------------------
+// Zone de signature
+// ------------------------------------------------------------
+#line(length: 100%, stroke: 0.5pt + rgb("#cccccc"))
+#v(0.8em)
+
+#text(weight: "bold")[Lu et approuvé]
+
+#v(1.5em)
+
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 2em,
+  [
+    Fait à : #box(width: 100%, line(length: 100%, stroke: 0.5pt))
+    #v(0.5em)
+    Le : #date_creation
+  ],
+  [
+    Nom : #nom_complet
+    #v(0.5em)
+    Signature :
+    #v(2em)
+    #line(length: 100%, stroke: 0.5pt)
+  ]
+)

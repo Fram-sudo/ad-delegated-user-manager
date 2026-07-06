@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Créer un utilisateur - Gestion des accès AD{% endblock %}
+{% block content %}
+<h1 class="page-title">Créer un utilisateur</h1>
+<p class="page-subtitle">Renseignez les informations pour créer un compte Active Directory.</p>
+
+{% if error %}<div class="alert alert-error">Erreur : {{ error }}</div>{% endif %}
+
+{% if result %}
+<div class="result-card">
+    <h2>Compte créé</h2>
+    <table class="kv-table">
+        <tr><td>Nom complet</td><td>{{ result.display_name }}</td></tr>
+        <tr><td>Identifiant</td><td class="mono">{{ result.sam_account_name }}</td></tr>
+        <tr><td>UPN</td><td>{{ result.upn }}</td></tr>
+        <tr><td>Mot de passe</td><td class="mono-strong">{{ result.password }}</td></tr>
+        <tr><td>Groupes</td><td>{{ result.groups | join(', ') }}</td></tr>
+    </table>
+    {% if result.docs %}
+    <div class="doc-links">
+        {% if result.docs.charte %}<a href="{{ result.docs.charte }}" target="_blank">Identifiants + charte</a>{% endif %}
+        {% if result.docs.rgpd %}<a href="{{ result.docs.rgpd }}" target="_blank">Formulaire RGPD</a>{% endif %}
+        {% if result.docs.reglement %}<a href="{{ result.docs.reglement }}" target="_blank">Règlement intérieur</a>{% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+
+<div class="card" style="margin-top:24px; max-width:520px;">
+<form method="post" action="/create" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="form-row">
+        <div class="field"><label for="prenom">Prénom</label><input type="text" id="prenom" name="prenom" required></div>
+        <div class="field"><label for="nom">Nom</label><input type="text" id="nom" name="nom" required></div>
+    </div>
+    <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" required></div>
+    <div class="field">
+        <label for="profil">Profil</label>
+        <select id="profil" name="profil" required>
+            {% for p in profils %}<option value="{{ p }}">{{ p }}</option>{% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Créer le compte</button>
+</form>
+</div>
+{% endblock %}

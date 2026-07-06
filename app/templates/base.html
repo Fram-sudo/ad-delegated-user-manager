@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Gestion des accès AD{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <img src="/static/img/logo.png" alt="Logo" style="height:28px; width:auto;">
+            <span class="navbar-tagline">Gestion des accès</span>
+        </div>
+        <div class="navbar-links">
+            <a href="/create" class="{{ 'active' if request.url.path == '/create' else '' }}">Créer</a>
+            <a href="/search" class="{{ 'active' if request.url.path.startswith('/search') or request.url.path.startswith('/manage') else '' }}">Rechercher</a>
+            <a href="/logout">Déconnexion</a>
+            {% set u = request.session.get('user') %}
+            {% if u %}<span class="navbar-avatar">{{ u[:2] | upper }}</span>{% endif %}
+        </div>
+    </nav>
+    <main class="page">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

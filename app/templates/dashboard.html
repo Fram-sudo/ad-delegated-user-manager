@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">Bonjour {{ request.session.get('user') }}</h1>
+<p class="page-subtitle">Que souhaitez-vous faire ?</p>
+<div class="dashboard-grid">
+    <a href="/create" class="dashboard-tile">Créer un utilisateur</a>
+    <a href="/search" class="dashboard-tile">Rechercher un utilisateur</a>
+</div>
+{% endblock %}

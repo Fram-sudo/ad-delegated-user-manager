@@ -1,0 +1,22 @@
+# Secrets et données locales — NE JAMAIS COMMITER
+.env
+data/*
+!data/.gitkeep
+
+# Logo spécifique au déploiement (à fournir localement)
+app/static/img/logo.png
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Dossiers d'installation générés par install.sh
+ad-usermanager/
+app-usercreator/
+
+# Divers
+.DS_Store
+*.log

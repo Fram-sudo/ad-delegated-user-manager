@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Rechercher - Gestion des accès AD{% endblock %}
+{% block content %}
+<h1 class="page-title">Utilisateurs AD</h1>
+<p class="page-subtitle">{{ results | length }} utilisateur(s){% if query %} pour « {{ query }} »{% endif %}</p>
+
+<form method="get" action="/search" class="inline-form" style="margin-bottom:20px;">
+    <div class="field" style="flex:1; min-width:220px;">
+        <label for="q">Filtrer (nom, identifiant ou email)</label>
+        <input type="text" id="q" name="q" value="{{ query }}" placeholder="ex : martin, jma, j.martin@...">
+    </div>
+    <button type="submit" class="btn btn-secondary">Filtrer</button>
+    {% if query %}<a href="/search" class="btn btn-secondary">Réinitialiser</a>{% endif %}
+</form>
+
+{% if results | length == 0 %}
+<p class="page-subtitle">Aucun utilisateur trouvé.</p>
+{% else %}
+<table class="data-table">
+    <tr><th>Nom complet</th><th>Identifiant</th><th>Email</th><th>Groupes</th><th>Statut</th></tr>
+    {% for u in results %}
+    <tr>
+        <td>{{ u.display_name }}</td>
+        <td><a href="/manage/{{ u.sam_account_name }}" class="mono">{{ u.sam_account_name }}</a></td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.groups | join(', ') }}</td>
+        <td>{% if u.disabled %}<span class="badge badge-disabled">Désactivé</span>{% else %}<span class="badge badge-active">Actif</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,111 @@
+// ============================================================
+// Template : Accusé de réception du règlement intérieur
+// ============================================================
+// 🔧 ADAPTATION CLIENT : le règlement intérieur est un document
+// juridique propre à chaque entreprise, généralement déjà rédigé
+// et déposé (inspection du travail / conseil de prud'hommes pour
+// les structures concernées). Ce fichier n'est qu'un SQUELETTE de
+// structure + une page d'accusé de réception. Remplacer entièrement
+// les sections ci-dessous par le vrai texte du règlement intérieur
+// du client avant tout usage réel — ne jamais utiliser ce contenu
+// générique tel quel en production.
+
+#let nom_complet = "{{ nom_complet | typst_escape }}"
+#let date_creation = "{{ date_creation }}"
+#let nom_entreprise = "{{ nom_entreprise | typst_escape }}"
+
+#set document(title: "Règlement intérieur - " + nom_complet)
+#set page(
+  paper: "a4",
+  margin: (top: 2.5cm, bottom: 2.5cm, left: 2.5cm, right: 2.5cm),
+  numbering: "1 / 1",
+)
+#set text(font: "Liberation Sans", size: 10.5pt, lang: "fr")
+#set par(justify: true, leading: 0.65em)
+
+#align(center)[
+  #text(size: 18pt, weight: "bold")[#nom_entreprise]
+  #v(0.2em)
+  #text(size: 13pt, fill: rgb("#555555"))[Règlement intérieur]
+]
+
+#v(1em)
+#line(length: 100%, stroke: 0.5pt + rgb("#cccccc"))
+#v(1em)
+
+#block(
+  fill: rgb("#fff4e5"),
+  inset: 10pt,
+  radius: 4pt,
+  width: 100%,
+)[
+  #text(size: 9.5pt)[
+    ⚠ *Document à remplacer* : ce squelette présente une structure type de règlement intérieur. Le contenu réel doit être remplacé par le règlement intérieur effectivement en vigueur dans l'entreprise, validé juridiquement et, le cas échéant, déposé auprès des autorités compétentes.
+  ]
+]
+
+#v(1em)
+
+#let section(titre, contenu) = block(above: 1.2em, below: 0.6em)[
+  #text(weight: "bold", size: 10.5pt)[#titre]
+  #v(0.3em)
+  #contenu
+]
+
+#section("1. Champ d'application")[
+  _Le présent règlement s'applique à l'ensemble du personnel de l'entreprise, quel que soit son statut ou son ancienneté._
+]
+
+#section("2. Horaires et organisation du travail")[
+  _Dispositions relatives aux horaires de travail, aux pauses, aux absences et retards, et aux modalités de contrôle du temps de travail._
+]
+
+#section("3. Hygiène et sécurité")[
+  _Consignes générales de sécurité, procédures en cas d'accident du travail, port des équipements de protection le cas échéant, interdiction de fumer/vapoter dans les locaux collectifs._
+]
+
+#section("4. Discipline générale")[
+  _Règles de comportement au sein de l'entreprise, usage des biens de l'entreprise, respect des consignes hiérarchiques._
+]
+
+#section("5. Procédure disciplinaire")[
+  _Échelle des sanctions applicables (avertissement, mise à pied, licenciement) et procédure contradictoire préalable, conformément au Code du travail._
+]
+
+#section("6. Harcèlement et discrimination")[
+  _Rappel des dispositions légales relatives à l'interdiction du harcèlement moral, sexuel, et de toute forme de discrimination, ainsi que des voies de recours internes et externes._
+]
+
+#section("7. Droit d'expression et dispositions diverses")[
+  _Modalités d'exercice du droit d'expression des salariés, et toute autre disposition propre à l'organisation de l'entreprise._
+]
+
+#v(1.5em)
+#line(length: 100%, stroke: 0.5pt + rgb("#cccccc"))
+#v(0.8em)
+
+#text(weight: "bold")[Accusé de réception]
+
+#v(0.5em)
+#text(size: 9.5pt)[
+  Je soussigné(e) #nom_complet reconnais avoir reçu un exemplaire du règlement intérieur de l'entreprise, en avoir pris connaissance, et m'engage à en respecter les dispositions.
+]
+
+#v(1.5em)
+
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 2em,
+  [
+    Fait à : #box(width: 100%, line(length: 100%, stroke: 0.5pt))
+    #v(0.5em)
+    Le : #date_creation
+  ],
+  [
+    Nom : #nom_complet
+    #v(0.5em)
+    Signature :
+    #v(2em)
+    #line(length: 100%, stroke: 0.5pt)
+  ]
+)
